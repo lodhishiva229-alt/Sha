@@ -46,7 +46,7 @@ form.addEventListener("submit", function(e) {
     const service = document.querySelector("#service").value;
     const message = document.querySelector("#message").value;
 
-    const myNumber = "8006941956";
+    const myNumber = "7500173763";
 
     const text = `New Website Inquiry
 
