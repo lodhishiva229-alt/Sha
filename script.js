@@ -33,3 +33,30 @@ contact('phone',config.phone,'tel:','Phone: To be updated');contact('email',conf
 const validWhatsApp=()=>/^\d{8,15}$/.test(config.whatsapp);el('whatsapp').addEventListener('click',e=>{e.preventDefault();if(validWhatsApp())window.open('https://wa.me/'+config.whatsapp,'_blank','noopener,noreferrer');else el('status').textContent='Business WhatsApp number has not been configured.';});
 el('inquiry').addEventListener('submit',e=>{e.preventDefault();if(!validWhatsApp()){el('status').textContent='Business WhatsApp number has not been configured. No inquiry was sent.';return;}const data=new FormData(e.target);const message='Consultation inquiry\n'+Array.from(data,([k,v])=>k+': '+v).join('\n');window.open('https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');el('status').textContent='Review and send your inquiry in WhatsApp. It has not been sent automatically.';});
 const checklists={GST:'GST Registration — indicative checklist\nPAN\nEntity constitution proof\nBusiness address proof\nPromoter details\nApplicable authorization\nVerify requirements at https://www.gst.gov.in/',Company:'Company setup — indicative checklist\nProposed names\nPromoter identity and address proof\nRegistered office proof and NOC if applicable\nBusiness objectives and ownership details\nVerify requirements at https://www.mca.gov.in/'};document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([checklists[b.dataset.download]],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=b.dataset.download+'-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}));el('year').textContent=new Date().getFullYear();
+
+
+const form = document.querySelector("#contactForm");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.querySelector("#name").value;
+    const phone = document.querySelector("#phone").value;
+    const email = document.querySelector("#email").value;
+    const service = document.querySelector("#service").value;
+    const message = document.querySelector("#message").value;
+
+    const myNumber = "91XXXXXXXXXX";
+
+    const text = `New Website Inquiry
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service: ${service}
+Message: ${message}`;
+
+    const url = `https://wa.me/${myNumber}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank");
+});
